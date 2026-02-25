@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaAIPath — 5 Month Full Stack Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & VARIABLES ─────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { height:100%; }
+
+[data-theme="dark"] {
+  --bg:       #0f1117;
+  --bg2:      #161b27;
+  --bg3:      #1e2535;
+  --sidebar:  #111827;
+  --border:   #2a3349;
+  --border2:  #374163;
+  --text:     #f1f5f9;
+  --text2:    #94a3b8;
+  --text3:    #64748b;
+  --accent:   #3b82f6;
+  --accent2:  #1d4ed8;
+  --tag-learn:#1e3a5f;
+  --tag-learn-tx:#60a5fa;
+  --tag-prac: #1a3a2a;
+  --tag-prac-tx:#4ade80;
+  --tag-build:#3a2a10;
+  --tag-build-tx:#fbbf24;
+  --tag-rev:  #3a1a2a;
+  --tag-rev-tx:#f472b6;
+  --p1:#818cf8; --p1b:#1e2048;
+  --p2:#38bdf8; --p2b:#0c2a3a;
+  --p3:#4ade80; --p3b:#0f2a1a;
+  --p4:#fb923c; --p4b:#2a1a0a;
+  --p5:#f472b6; --p5b:#2a0a1e;
+  --shadow: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow2: 0 4px 16px rgba(0,0,0,0.4);
+}
+
+[data-theme="light"] {
+  --bg:       #f8fafc;
+  --bg2:      #ffffff;
+  --bg3:      #f1f5f9;
+  --sidebar:  #ffffff;
+  --border:   #e2e8f0;
+  --border2:  #cbd5e1;
+  --text:     #0f172a;
+  --text2:    #475569;
+  --text3:    #94a3b8;
+  --accent:   #2563eb;
+  --accent2:  #1d4ed8;
+  --tag-learn:#dbeafe;
+  --tag-learn-tx:#1d4ed8;
+  --tag-prac: #dcfce7;
+  --tag-prac-tx:#15803d;
+  --tag-build:#fef3c7;
+  --tag-build-tx:#b45309;
+  --tag-rev:  #fce7f3;
+  --tag-rev-tx:#9d174d;
+  --p1:#6366f1; --p1b:#eef2ff;
+  --p2:#0284c7; --p2b:#e0f2fe;
+  --p3:#16a34a; --p3b:#dcfce7;
+  --p4:#d97706; --p4b:#fef3c7;
+  --p5:#be185d; --p5b:#fce7f3;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow2: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+body {
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  transition:background .2s,color .2s;
+}
+
+/* ── TOP NAV ──────────────────────────────────── */
+.topnav {
+  height:52px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
+  background:var(--sidebar);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+  z-index:100;
+}
+.tn-left { display:flex; align-items:center; gap:16px; }
+.hamburger { display:none; background:none; border:none; cursor:pointer; color:var(--text); font-size:1.2rem; }
+.logo { font-size:.95rem; font-weight:800; color:var(--text); letter-spacing:-.3px; }
+.logo span { color:var(--accent); }
+.tn-tabs { display:flex; gap:2px; }
+.tn-tab {
+  padding:6px 14px; border-radius:6px; font-size:.78rem; font-weight:500;
+  color:var(--text2); cursor:pointer; border:none; background:none;
+  font-family:'Inter',sans-serif; transition:all .15s;
+}
+.tn-tab:hover { background:var(--bg3); color:var(--text); }
+.tn-tab.act { background:var(--accent); color:#fff; }
+.tn-right { display:flex; align-items:center; gap:10px; }
+.toggle-btn {
+  display:flex; align-items:center; gap:6px;
+  background:var(--bg3); border:1px solid var(--border);
+  border-radius:20px; padding:5px 12px; cursor:pointer;
+  font-size:.75rem; font-weight:600; color:var(--text2);
+  transition:all .2s; font-family:'Inter',sans-serif;
+}
+.toggle-btn:hover { border-color:var(--border2); color:var(--text); }
+
+/* ── SHELL ─────────────────────────────────────── */
+.shell {
+  display:flex;
+  flex:1;
+  overflow:hidden;
+}
+
+/* ── SIDEBAR ───────────────────────────────────── */
+.sidebar {
+  width:220px;
+  flex-shrink:0;
+  background:var(--sidebar);
+  border-right:1px solid var(--border);
+  overflow-y:auto;
+  padding:16px 12px;
+  transition:transform .25s, width .25s;
+}
+.sidebar::-webkit-scrollbar { width:4px; }
+.sidebar::-webkit-scrollbar-thumb { background:var(--border2); border-radius:2px; }
+.sb-section { margin-bottom:20px; }
+.sb-label { font-size:.6rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--text3); padding:0 8px; margin-bottom:6px; }
+.sb-item {
+  display:flex; align-items:center; gap:9px;
+  padding:7px 10px; border-radius:7px; cursor:pointer;
+  font-size:.78rem; font-weight:500; color:var(--text2);
+  transition:all .15s; border:none; background:none;
+  font-family:'Inter',sans-serif; width:100%; text-align:left;
+}
+.sb-item:hover { background:var(--bg3); color:var(--text); }
+.sb-item.act { background:var(--accent); color:#fff; }
+.sb-ic { font-size:.82rem; width:16px; text-align:center; flex-shrink:0; }
+.sb-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.ph-btn {
+  display:flex; align-items:center; gap:8px;
+  padding:6px 10px; border-radius:6px;
+  font-size:.74rem; font-weight:500; color:var(--text2);
+  transition:all .15s; border:none; background:none;
+  cursor:pointer; width:100%; text-align:left;
+  font-family:'Inter',sans-serif; margin-bottom:1px;
+}
+.ph-btn:hover { background:var(--bg3); color:var(--text); }
+
+/* ── MAIN ──────────────────────────────────────── */
+.main {
+  flex:1;
+  overflow-y:auto;
+  background:var(--bg);
+}
+.main::-webkit-scrollbar { width:6px; }
+.main::-webkit-scrollbar-thumb { background:var(--border2); border-radius:3px; }
+
+/* ── PAGES ─────────────────────────────────────── */
+.pg { display:none; padding:32px 40px; max-width:1100px; }
+.pg.act { display:block; }
+
+/* ── HOME PAGE ─────────────────────────────────── */
+.home-hero {
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:40px;
+  margin-bottom:24px;
+}
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:.65rem; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; color:var(--accent);
+  background:var(--p1b); border:1px solid var(--p1);
+  border-radius:4px; padding:4px 10px; margin-bottom:20px;
+}
+.hero-eyebrow-dot { width:5px; height:5px; border-radius:50%; background:var(--accent); animation:blink 2s infinite; }
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-h1 { font-size:2.4rem; font-weight:800; line-height:1.1; letter-spacing:-.5px; margin-bottom:12px; }
+.hero-h1 span { color:var(--accent); }
+.hero-sub { font-size:.95rem; color:var(--text2); line-height:1.7; max-width:560px; margin-bottom:28px; }
+.stats-row { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:28px; }
+.stat-card {
+  background:var(--bg3); border:1px solid var(--border);
+  border-radius:8px; padding:14px 20px; text-align:center; min-width:88px;
+}
+.stat-n { font-size:1.6rem; font-weight:800; line-height:1; }
+.stat-l { font-size:.62rem; color:var(--text3); margin-top:3px; text-transform:uppercase; letter-spacing:.5px; }
+.btn-row { display:flex; gap:10px; flex-wrap:wrap; }
+.btn {
+  padding:9px 22px; border-radius:7px; font-size:.8rem; font-weight:600;
+  cursor:pointer; border:none; font-family:'Inter',sans-serif; transition:all .2s;
+}
+.btn-primary { background:var(--accent); color:#fff; }
+.btn-primary:hover { background:var(--accent2); }
+.btn-outline { background:var(--bg3); border:1px solid var(--border); color:var(--text); }
+.btn-outline:hover { border-color:var(--border2); background:var(--bg2); }
+
+/* stack grid */
+.sec-title { font-size:1rem; font-weight:700; margin-bottom:4px; }
+.sec-sub { font-size:.8rem; color:var(--text2); margin-bottom:16px; }
+.stack-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px; }
+.stack-card {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:8px; padding:14px 16px; transition:border-color .15s;
+}
+.stack-card:hover { border-color:var(--border2); }
+.stack-ic { font-size:1.3rem; margin-bottom:7px; }
+.stack-name { font-size:.82rem; font-weight:700; margin-bottom:2px; }
+.stack-desc { font-size:.7rem; color:var(--text2); line-height:1.45; }
+
+/* ── SHARED COMPONENTS ─────────────────────────── */
+.pg-header { margin-bottom:24px; }
+.pg-tag { font-size:.62rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--text3); font-family:'JetBrains Mono',monospace; margin-bottom:6px; }
+.pg-title { font-size:1.5rem; font-weight:800; letter-spacing:-.3px; margin-bottom:4px; }
+.pg-sub { font-size:.82rem; color:var(--text2); line-height:1.6; }
+.divider { border:none; border-top:1px solid var(--border); margin:24px 0; }
+
+/* ── PHASE CARDS ───────────────────────────────── */
+.phase-card {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:10px; margin-bottom:10px; overflow:hidden;
+}
+.phase-head {
+  display:flex; align-items:center; gap:14px;
+  padding:16px 20px; cursor:pointer; user-select:none;
+  transition:background .15s;
+}
+.phase-head:hover { background:var(--bg3); }
+.ph-badge {
+  width:36px; height:36px; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; flex-shrink:0;
+}
+.ph-info { flex:1; }
+.ph-title { font-size:.88rem; font-weight:700; margin-bottom:2px; }
+.ph-meta { font-size:.7rem; color:var(--text2); display:flex; gap:12px; flex-wrap:wrap; }
+.ph-arrow { color:var(--text3); font-size:.7rem; transition:transform .25s; }
+.phase-card.op .ph-arrow { transform:rotate(180deg); }
+.phase-body { max-height:0; overflow:hidden; transition:max-height .35s ease; }
+.phase-card.op .phase-body { max-height:3000px; }
+.phase-inner { padding:0 20px 20px; border-top:1px solid var(--border); }
+
+.skill-tags { display:flex; flex-wrap:wrap; gap:5px; padding:14px 0 16px; }
+.skill-tag {
+  background:var(--bg3); border:1px solid var(--border);
+  border-radius:4px; padding:3px 9px; font-size:.67rem; color:var(--text2);
+}
+
+/* week table */
+.week-table { width:100%; border-collapse:collapse; font-size:.76rem; }
+.week-table th {
+  background:var(--bg3); padding:8px 12px; text-align:left;
+  font-size:.62rem; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+  color:var(--text3); border-bottom:1px solid var(--border);
+}
+.week-table td { padding:11px 12px; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text2); line-height:1.5; }
+.week-table tr:last-child td { border-bottom:none; }
+.week-table tr:hover td { background:var(--bg3); }
+.wk-num { font-weight:700; color:var(--text) !important; font-family:'JetBrains Mono',monospace; font-size:.7rem; white-space:nowrap; }
+.wk-proj { color:var(--text) !important; font-weight:500; }
+.ai-chip {
+  display:inline-block; background:var(--p3b); border:1px solid var(--p3);
+  color:var(--p3); border-radius:4px; padding:2px 7px; font-size:.64rem;
+  font-family:'JetBrains Mono',monospace;
+}
+
+/* ── DAILY PLAN ─────────────────────────────────── */
+.month-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:20px; }
+.m-tab {
+  padding:6px 16px; border-radius:6px; font-size:.76rem; font-weight:600;
+  color:var(--text2); cursor:pointer; border:1px solid var(--border);
+  background:var(--bg2); transition:all .15s; font-family:'Inter',sans-serif;
+}
+.m-tab:hover { border-color:var(--border2); color:var(--text); }
+.m-tab.act { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+.week-sec { margin-bottom:10px; }
+.week-bar {
+  display:flex; align-items:center; gap:10px;
+  padding:10px 16px; background:var(--bg2); border:1px solid var(--border);
+  border-radius:8px; cursor:pointer; transition:all .15s;
+}
+.week-bar:hover { border-color:var(--border2); background:var(--bg3); }
+.wb-wk { font-size:.68rem; font-family:'JetBrains Mono',monospace; color:var(--text3); min-width:52px; font-weight:500; }
+.wb-title { font-size:.83rem; font-weight:600; flex:1; color:var(--text); }
+.wb-phase { font-size:.62rem; font-weight:600; padding:2px 8px; border-radius:4px; }
+.wb-arr { color:var(--text3); font-size:.7rem; transition:transform .25s; }
+.week-sec.op .wb-arr { transform:rotate(180deg); }
+
+.days-list { display:none; flex-direction:column; gap:6px; margin-top:6px; padding-left:8px; border-left:2px solid var(--border); margin-left:8px; }
+.week-sec.op .days-list { display:flex; }
+
+.day-row {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:8px; overflow:hidden; cursor:pointer; transition:border-color .15s;
+}
+.day-row:hover { border-color:var(--border2); }
+.day-head {
+  display:flex; align-items:center; gap:12px;
+  padding:11px 16px;
+}
+.day-num { font-family:'JetBrains Mono',monospace; font-size:.67rem; color:var(--text3); min-width:40px; font-weight:500; }
+.day-topic { font-size:.8rem; font-weight:600; flex:1; color:var(--text); }
+.day-chip { font-size:.6rem; font-weight:600; padding:2px 8px; border-radius:4px; }
+.day-arr { color:var(--text3); font-size:.7rem; transition:transform .25s; }
+.day-row.op .day-arr { transform:rotate(180deg); }
+
+.day-detail { display:none; border-top:1px solid var(--border); padding:14px 16px; }
+.day-row.op .day-detail { display:block; }
+.blocks { display:flex; flex-direction:column; gap:8px; }
+
+.block {
+  display:flex; gap:12px; align-items:flex-start;
+  padding:12px 14px; border-radius:7px;
+  background:var(--bg3); border:1px solid var(--border);
+}
+.block-time { font-family:'JetBrains Mono',monospace; font-size:.62rem; color:var(--text3); min-width:72px; padding-top:2px; flex-shrink:0; }
+.block-badge { font-size:.58rem; font-weight:700; letter-spacing:.8px; text-transform:uppercase; padding:2px 7px; border-radius:4px; min-width:58px; text-align:center; flex-shrink:0; margin-top:2px; }
+.block-content { flex:1; }
+.block-title { font-size:.79rem; font-weight:600; margin-bottom:3px; color:var(--text); }
+.block-desc { font-size:.72rem; color:var(--text2); line-height:1.55; margin-bottom:7px; }
+.chips { display:flex; flex-wrap:wrap; gap:4px; }
+.chip { font-size:.62rem; color:var(--text3); background:var(--bg2); border:1px solid var(--border); border-radius:3px; padding:1px 6px; font-family:'JetBrains Mono',monospace; }
+
+/* ── AI TOOLS ──────────────────────────────────── */
+.tools-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; }
+.tool-card {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:10px; padding:20px; transition:border-color .2s;
+}
+.tool-card:hover { border-color:var(--border2); }
+.tool-top { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.tool-ico { font-size:1.4rem; }
+.tool-name { font-size:.9rem; font-weight:700; }
+.tool-phase { font-size:.62rem; color:var(--text3); font-family:'JetBrains Mono',monospace; margin-top:1px; }
+.tool-desc { font-size:.75rem; color:var(--text2); line-height:1.6; margin-bottom:12px; }
+.tool-tags { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:12px; }
+.tool-tag { font-size:.62rem; background:var(--bg3); border:1px solid var(--border); border-radius:3px; padding:2px 7px; color:var(--text2); }
+.tool-link { display:inline-flex; align-items:center; gap:5px; font-size:.72rem; font-weight:600; color:var(--accent); text-decoration:none; transition:opacity .15s; }
+.tool-link:hover { opacity:.7; }
+
+/* ── TRACKER ───────────────────────────────────── */
+.overview-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-bottom:24px; }
+.ov-card { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
+.ov-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.ov-label { font-size:.72rem; font-weight:600; color:var(--text2); }
+.ov-pct { font-size:.82rem; font-weight:700; font-family:'JetBrains Mono',monospace; }
+.ov-bar { height:5px; background:var(--bg3); border-radius:3px; overflow:hidden; }
+.ov-fill { height:100%; border-radius:3px; transition:width .4s; }
+
+.tracker-phase { background:var(--bg2); border:1px solid var(--border); border-radius:10px; margin-bottom:10px; overflow:hidden; }
+.tp-head { display:flex; align-items:center; gap:12px; padding:14px 18px; cursor:pointer; transition:background .15s; }
+.tp-head:hover { background:var(--bg3); }
+.tp-dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+.tp-title { font-size:.86rem; font-weight:700; flex:1; }
+.tp-stat { font-size:.7rem; font-family:'JetBrains Mono',monospace; color:var(--text2); }
+.tp-arr { color:var(--text3); font-size:.7rem; transition:transform .25s; }
+.tracker-phase.op .tp-arr { transform:rotate(180deg); }
+.tp-body { display:none; border-top:1px solid var(--border); padding:12px 18px 16px; }
+.tracker-phase.op .tp-body { display:block; }
+.tp-progress-bar { height:4px; background:var(--bg3); border-radius:2px; margin-bottom:14px; overflow:hidden; }
+.tp-fill { height:100%; border-radius:2px; transition:width .4s; }
+.check-row {
+  display:flex; align-items:flex-start; gap:10px;
+  padding:8px 0; border-bottom:1px solid var(--border); cursor:pointer;
+  transition:padding-left .15s;
+}
+.check-row:last-child { border-bottom:none; }
+.check-row:hover { padding-left:4px; }
+.cb { width:16px; height:16px; border-radius:4px; border:1.5px solid var(--border2); flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:all .15s; margin-top:1px; }
+.check-row.done .cb { background:#22c55e; border-color:#22c55e; }
+.check-row.done .cb::after { content:'✓'; font-size:9px; color:#fff; font-weight:800; }
+.check-lbl { font-size:.77rem; color:var(--text2); line-height:1.5; transition:all .15s; }
+.check-row.done .check-lbl { text-decoration:line-through; color:var(--text3); }
+
+/* ── RESPONSIVE ─────────────────────────────────── */
+@media (max-width: 900px) {
+  .sidebar { display:none; }
+  .sidebar.mobile-open { display:block; position:fixed; top:52px; left:0; bottom:0; z-index:200; }
+  .hamburger { display:block; }
+  .pg { padding:20px 16px; }
+  .home-hero { padding:24px; }
+  .hero-h1 { font-size:1.8rem; }
+}
+@media (max-width: 600px) {
+  .tn-tabs { display:none; }
+  .week-table th:nth-child(3), .week-table td:nth-child(3) { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="tn-left">
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+    <div class="logo">☕ Java<span>AI</span>Path</div>
+    <div class="tn-tabs">
+      <button class="tn-tab act" onclick="show('home')">Home</button>
+      <button class="tn-tab" onclick="show('roadmap')">Roadmap</button>
+      <button class="tn-tab" onclick="show('daily')">Daily Plan</button>
+      <button class="tn-tab" onclick="show('tools')">AI Tools</button>
+      <button class="tn-tab" onclick="show('tracker')">Progress</button>
+    </div>
+  </div>
+  <div class="tn-right">
+    <button class="toggle-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+  </div>
+</nav>
+
+<!-- SHELL -->
+<div class="shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-section">
+      <div class="sb-label">Menu</div>
+      <button class="sb-item act" onclick="show('home')"><span class="sb-ic">🏠</span>Home</button>
+      <button class="sb-item" onclick="show('roadmap')"><span class="sb-ic">🗺️</span>Course Roadmap</button>
+      <button class="sb-item" onclick="show('daily')"><span class="sb-ic">📅</span>Daily Plan (150 Days)</button>
+      <button class="sb-item" onclick="show('tools')"><span class="sb-ic">🤖</span>AI Tools</button>
+      <button class="sb-item" onclick="show('tracker')"><span class="sb-ic">✅</span>Progress Tracker</button>
+    </div>
+    <div class="sb-section">
+      <div class="sb-label">Phases</div>
+      <div id="phase-nav"></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="mainArea">
+
+    <!-- HOME -->
+    <div id="pg-home" class="pg act">
+      <div class="home-hero">
+        <div class="hero-eyebrow"><div class="hero-eyebrow-dot"></div>Complete Beginner → Full Stack Developer</div>
+        <h1 class="hero-h1">Java Full Stack<br><span>+ AI Tools Course</span></h1>
+        <p class="hero-sub">Your fully structured 5-month roadmap. Every single day is planned from Day 1 to Day 150. 6–8 hours/day. Goal: build and launch your own AI-powered product.</p>
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-n" style="color:var(--p1)">5</div><div class="stat-l">Months</div></div>
+          <div class="stat-card"><div class="stat-n" style="color:var(--p2)">21</div><div class="stat-l">Weeks</div></div>
+          <div class="stat-card"><div class="stat-n" style="color:var(--p3)">150</div><div class="stat-l">Days</div></div>
+          <div class="stat-card"><div class="stat-n" style="color:var(--p4)">5</div><div class="stat-l">Phases</div></div>
+          <div class="stat-card"><div class="stat-n" style="color:var(--p5)">6+</div><div class="stat-l">AI Tools</div></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="show('daily')">📅 View Daily Plan</button>
+          <button class="btn btn-outline" onclick="show('roadmap')">🗺️ Full Roadmap</button>
+          <button class="btn btn-outline" onclick="show('tracker')">✅ Track Progress</button>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <div class="sec-title">Tech Stack You Will Learn</div>
+      <div class="sec-sub">All the technologies covered across 5 phases</div>
+      <div class="stack-grid" id="sgrid"></div>
+    </div>
+
+    <!-- ROADMAP -->
+    <div id="pg-roadmap" class="pg">
+      <div class="pg-header">
+        <div class="pg-tag">Course Structure</div>
+        <div class="pg-title">5-Phase Roadmap</div>
+        <div class="pg-sub">Click any phase to expand the full week-by-week breakdown with topics, projects and AI tools.</div>
+      </div>
+      <div id="phases-container"></div>
+    </div>
+
+    <!-- DAILY -->
+    <div id="pg-daily" class="pg">
+      <div class="pg-header">
+        <div class="pg-tag">Daily Learning Plan</div>
+        <div class="pg-title">All 150 Days — Fully Planned</div>
+        <div class="pg-sub">Select a month → expand a week → click any day to see the full hour-by-hour schedule.</div>
+      </div>
+      <div class="month-tabs" id="month-tabs"></div>
+      <div id="daily-content"></div>
+    </div>
+
+    <!-- TOOLS -->
+    <div id="pg-tools" class="pg">
+      <div class="pg-header">
+        <div class="pg-tag">AI Tools</div>
+        <div class="pg-title">Your AI Arsenal</div>
+        <div class="pg-sub">Use these tools every day to learn faster, write better code, and build your product.</div>
+      </div>
+      <div class="tools-grid" id="tools-grid"></div>
+    </div>
+
+    <!-- TRACKER -->
+    <div id="pg-tracker" class="pg">
+      <div class="pg-header">
+        <div class="pg-tag">Progress Tracker</div>
+        <div class="pg-title">Track Your Journey</div>
+        <div class="pg-sub">Check off milestones as you complete them. Progress saves automatically in your browser.</div>
+      </div>
+      <div class="overview-grid" id="overview-grid"></div>
+      <div id="tracker-content"></div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ─────────────────────────────────────────────────
+// THEME
+// ─────────────────────────────────────────────────
+let isDark = true;
+function toggleTheme() {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  document.getElementById('themeBtn').textContent = isDark ? '🌙 Dark Mode' : '☀️ Light Mode';
+}
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('mobile-open');
+}
+
+// ─────────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────────
+const PC = ['','var(--p1)','var(--p2)','var(--p3)','var(--p4)','var(--p5)'];
+const PB = ['','var(--p1b)','var(--p2b)','var(--p3b)','var(--p4b)','var(--p5b)'];
+const PN = ['','Java Core','Spring Boot','React','DevOps','AI & Product'];
+const PE = ['','☕','🔧','⚛️','🚀','🧠'];
+
+const phases = [
+  { n:1, e:'☕', t:'Java Core Foundations', d:'Weeks 1–4', w:'4 weeks',
+    skills:['Java 17 Syntax','Variables & Types','OOP: Classes & Objects','Inheritance','Polymorphism','Interfaces & Abstract Classes','Exception Handling','Collections (List/Map/Set)','Java Streams & Lambdas','Maven Build Tool','JUnit 5 Testing','Design Patterns','Git & GitHub'],
+    wd:[
+      {w:'Wk 1', tp:'Setup, variables, data types, operators, if/else, loops, Scanner input, first programs', pr:'Terminal Calculator', ai:'Claude: explain syntax'},
+      {w:'Wk 2', tp:'Methods, arrays, String methods, HackerRank Easy, debugging in IntelliJ', pr:'Grade Tracker App', ai:'Copilot: autocomplete'},
+      {w:'Wk 3', tp:'OOP: classes, constructors, encapsulation, inheritance, polymorphism, interfaces, abstract classes', pr:'Bank Account + Employee Hierarchy', ai:'Claude: OOP design review'},
+      {w:'Wk 4', tp:'Exceptions, ArrayList, HashMap, HashSet, Streams, Lambdas, generics, JUnit 5, Maven, clean code', pr:'Library Management System', ai:'Claude: code review'},
+    ]
+  },
+  { n:2, e:'🔧', t:'Spring Boot Backend', d:'Weeks 5–11', w:'7 weeks',
+    skills:['HTTP & REST Principles','Spring Boot 3','@RestController','Spring Data JPA','PostgreSQL','Service & DTO Layer','Spring Security','JWT Authentication','@Valid Validation','Pagination & Sorting','JUnit 5 + Mockito','Swagger / OpenAPI'],
+    wd:[
+      {w:'Wk 5', tp:'HTTP basics, REST principles, Spring Initializr, first REST controller, Postman testing, Swagger', pr:'Hello World REST API', ai:'Copilot: scaffold controllers'},
+      {w:'Wk 6', tp:'Full CRUD, @PathVariable, @RequestBody, ResponseEntity, status codes, global exception handling, @Valid', pr:'Todo List API (in-memory)', ai:'Cursor: generate CRUD'},
+      {w:'Wk 7', tp:'PostgreSQL setup, Spring Data JPA, @Entity, @Repository, JpaRepository, JPQL queries', pr:'Todo API + PostgreSQL', ai:'Claude: JPA annotations'},
+      {w:'Wk 8', tp:'OneToMany, ManyToMany, Lombok, DTO pattern, service layer, @Transactional', pr:'Blog API: Users, Posts, Comments', ai:'Copilot: service boilerplate'},
+      {w:'Wk 9', tp:'Spring Security, UserDetails, user registration/login, JWT token creation & validation, role-based access', pr:'JWT Auth on Blog API', ai:'Claude: JWT flow step by step'},
+      {w:'Wk 10', tp:'Pagination, sorting, caching, async methods, API polish, OpenAPI docs, application profiles', pr:'Production-Ready Blog API', ai:'Cursor: Swagger annotations'},
+      {w:'Wk 11', tp:'JUnit 5, Mockito @Mock/@InjectMocks, MockMvc integration tests, TestContainers, test coverage report', pr:'Full Test Suite for Blog API', ai:'Copilot: generate test stubs'},
+    ]
+  },
+  { n:3, e:'⚛️', t:'React Frontend', d:'Weeks 12–17', w:'6 weeks',
+    skills:['HTML5 & CSS3','Flexbox & Grid','JavaScript ES6+','Async/Await & Fetch','React with Vite','Components & Hooks','React Router v6','Axios REST Calls','Form Handling & Validation','JWT Auth in React','TailwindCSS','Context API','shadcn/ui'],
+    wd:[
+      {w:'Wk 12', tp:'HTML5, CSS3 Flexbox & Grid, responsive design, CSS variables, JavaScript ES6+ fundamentals', pr:'Static Portfolio Page', ai:'v0.dev: generate layouts'},
+      {w:'Wk 13', tp:'JS arrays (map/filter/reduce), destructuring, async/await, fetch API, DOM manipulation', pr:'Weather App (public API)', ai:'Copilot: async logic'},
+      {w:'Wk 14', tp:'React with Vite, JSX, functional components, props, useState, useEffect, rendering lists', pr:'React Todo App (local state)', ai:'v0.dev: component templates'},
+      {w:'Wk 15', tp:'React Router v6, Axios, connect to Spring Boot API, loading states, error boundaries', pr:'Blog Frontend (calls your API)', ai:'Bolt.new: project scaffold'},
+      {w:'Wk 16', tp:'Controlled forms, validation, login/register flow, JWT storage, Axios interceptors, protected routes', pr:'Auth System for Blog Frontend', ai:'Claude: auth architecture'},
+      {w:'Wk 17', tp:'Context API, TailwindCSS, shadcn/ui, dark mode toggle, responsive polish, accessibility', pr:'Polished Full Blog App', ai:'v0.dev: UI polish'},
+    ]
+  },
+  { n:4, e:'🚀', t:'DevOps & Deployment', d:'Weeks 18–19', w:'2 weeks',
+    skills:['Git Branching & PRs','Docker & Dockerfile','docker-compose','Railway (backend deploy)','Vercel (frontend deploy)','GitHub Actions CI/CD','Environment Variables','Custom Domain Setup'],
+    wd:[
+      {w:'Wk 18', tp:'Git branching, pull requests, Docker intro, Dockerfile for Spring Boot, docker-compose (Spring + PostgreSQL)', pr:'Dockerize Full Blog App', ai:'Claude: write Dockerfile'},
+      {w:'Wk 19', tp:'Deploy Spring Boot to Railway, React to Vercel, env vars, GitHub Actions CI/CD pipeline, custom domain', pr:'Blog App LIVE on Internet! 🎉', ai:'Copilot: GitHub Actions YAML'},
+    ]
+  },
+  { n:5, e:'🧠', t:'AI Integration & Your Product', d:'Weeks 20–21+', w:'Ongoing',
+    skills:['Claude / OpenAI API','Spring AI Framework','Prompt Engineering','Streaming Responses (SSE)','LangChain4j Basics','Product Planning','User Stories & Schema','Full Product Build Sprint','Launch & Deploy'],
+    wd:[
+      {w:'Wk 20', tp:'Call Claude/OpenAI API from Spring Boot, parse AI responses, streaming with SSE, LangChain4j intro', pr:'AI Chat Feature in Your App', ai:'Spring AI framework'},
+      {w:'Wk 21+', tp:'Product ideation, user stories, DB schema, full build sprint (backend+frontend+AI), testing, performance, launch!', pr:'YOUR AI-powered Product 🚀', ai:'All: Copilot+Claude+v0+Cursor'},
+    ]
+  },
+];
+
+// ─────────────────────────────────────────────────
+// DAILY DATA
+// ─────────────────────────────────────────────────
+function L(t,title,d,chips){return{time:t,tag:'LEARN',tc:'var(--tag-learn-tx)',tb:'var(--tag-learn)',title,d,chips};}
+function P(t,title,d,chips){return{time:t,tag:'PRACTICE',tc:'var(--tag-prac-tx)',tb:'var(--tag-prac)',title,d,chips};}
+function B(t,title,d,chips){return{time:t,tag:'BUILD',tc:'var(--tag-build-tx)',tb:'var(--tag-build)',title,d,chips};}
+function R(t,title,d,chips){return{time:t,tag:'REVIEW',tc:'var(--tag-rev-tx)',tb:'var(--tag-rev)',title,d,chips};}
+
+const detailedDays = [
+// WEEK 1
+{day:1,week:1,phase:1,topic:'Setup + First Java Program',blocks:[
+  L('9:00–11:30','Environment Setup','Install Java 17 JDK, IntelliJ IDEA Community Edition, Git. Configure JDK in IntelliJ. Create a new Maven project. Watch a 20-min intro on how programming works.',['JDK 17 download','IntelliJ IDEA install','New Maven project','Configure JDK in settings']),
+  P('11:30–13:30','Variables & Data Types','Write programs using int, double, float, String, boolean, char. Use System.out.println() to print each value. Practice type casting (int to double). Complete 5 short exercises.',['int, double, String, boolean','System.out.println()','Type casting','Variable naming rules']),
+  B('14:30–17:00','Number Guessing Game','Learn if/else, for loop, while loop, Scanner for input. Build: computer picks random number 1–100, user guesses, program says higher/lower. Add attempt counter.',['if / else if / else','Math.random()','while loop','Scanner input','Attempt counter']),
+  R('17:00–18:00','GitHub Setup + Reflect','Create GitHub account. Create repo "java-learning". Run: git init, git add ., git commit, git push. Ask Claude: "Explain Java data types simply."',['GitHub account','git init/add/commit/push','First repo live','Claude Q&A']),
+]},
+{day:2,week:1,phase:1,topic:'Operators & String Methods',blocks:[
+  L('9:00–11:00','All Operators','Study arithmetic (+,-,*,/,%), comparison (==,!=,<,>), logical (&&,||,!), ternary (?:), compound (+=,-=). Understand precedence with examples.',['Arithmetic operators','Comparison operators','Logical && || !','Ternary a ? b : c','Precedence order']),
+  P('11:00–13:30','String Methods','Practice: length(), substring(), indexOf(), toUpperCase(), toLowerCase(), split(), trim(), replace(), contains(), startsWith(). Write 10 exercises.',['String.length()','String.substring()','String.split(" ")','String.equals() vs ==','String.format()']),
+  B('14:30–17:30','Text Analyzer App','User types sentence → program shows: word count, character count, longest word, vowel count, check if keyword exists.',['Scanner input','String methods','for loop with array','Conditional checks','Formatted output']),
+  R('17:30–18:00','Commit & Reflect','git commit and push. Write 3 things learned today. Paste confusing code to Claude for explanation.',['git commit -m "Day 2"','Personal notes','Claude for clarifications']),
+]},
+{day:3,week:1,phase:1,topic:'Writing Your Own Methods',blocks:[
+  L('9:00–11:30','Methods & Functions','Method structure: access modifier, return type, name, parameters. void vs returning values. Method overloading. Calling methods from main().',['Method declaration','return type vs void','Parameters vs arguments','Method overloading','static keyword']),
+  P('11:30–13:30','Method Exercises','Write and test: calculateCircleArea(r), isPrime(n), reverseString(s), fahrenheitToCelsius(f), countVowels(s), findMax(a,b,c), factorial(n).',['Math.PI, Math.pow()','Modulo % for prime','String reversal','Multiple parameters','Testing each method']),
+  B('14:30–17:30','Full Calculator App','Terminal calculator with while-loop menu (add/sub/mul/div/power/sqrt/exit). Each operation is a separate method. Add try/catch for divide-by-zero.',['Methods per operation','while menu loop','Switch statement','Math.sqrt(), Math.pow()','try/catch basic']),
+  R('17:30–18:00','Teach-Back Test','Explain "what is a method and why do we use them?" out loud. If you can say it clearly — you understand it. Push code.',['Self-explanation test','git push','Concept solidification']),
+]},
+{day:4,week:1,phase:1,topic:'Arrays & Loops',blocks:[
+  L('9:00–11:00','Arrays in Depth','1D arrays: declare, initialize, access elements, iterate. Array length. for-each loop. Arrays.sort(), Arrays.copyOf(). Brief 2D arrays intro.',['int[] arr = new int[5]','arr[i] indexing','arr.length','for-each loop','Arrays utility class']),
+  P('11:00–13:30','Array Exercises','Write: findMax(arr), findMin(arr), sumArray(arr), averageArray(arr), reverseArray(arr), countOccurrences(arr,target), isSorted(arr). Solve 5 on HackerRank Easy.',['Array iteration','Track max/min','Sum accumulator','In-place reversal','HackerRank Java Easy']),
+  B('14:30–17:30','Grade Tracker App','Store 10 student names + grades. Find highest/lowest (with student name), class average, count passes (>=60), count fails. Print formatted report.',['Parallel arrays','Index-based linking','Conditional counting','printf formatting','Sorted display']),
+  R('17:30–18:00','Copilot Exploration','Enable GitHub Copilot in IntelliJ. Start typing a method — see AI suggestions. Accept useful ones, understand every line. Push.',['Copilot plugin setup','AI suggestion evaluation','Critical acceptance','git push']),
+]},
+{day:5,week:1,phase:1,topic:'Week 1 Project Day',blocks:[
+  R('9:00–10:30','Week 1 Review','Ask Claude to quiz you: 5 questions on data types, 5 on methods, 5 on arrays. Fix any gaps before Week 2.',['Complete review','Claude quiz','Gap identification','Fill gaps now']),
+  B('10:30–14:30','Menu-Driven Bank App','Full banking terminal: create account, deposit, withdraw (no overdraft), check balance, transaction history (array of strings), print statement. All in methods.',['Methods architecture','Validation logic','Transaction history array','User-friendly menu','Error handling']),
+  P('14:30–17:00','HackerRank Practice','Solve 5 Java Easy problems. Focus on loops, conditions, strings, arrays. Plan before coding. Clean solutions with comments.',['Problem-solving steps','Read test cases','Edge cases','Clean commenting']),
+  R('17:00–18:00','Week 1 Retrospective','Write: ✓ What I learned | ✗ What was hard | → What to focus on next week. Commit ALL code with clear messages.',['Weekly reflection habit','Organized commits','GitHub profile','Momentum for Week 2']),
+]},
+// WEEK 2
+{day:6,week:2,phase:1,topic:'Classes & Objects',blocks:[
+  L('9:00–11:30','Intro to OOP','Why OOP? Class = blueprint, Object = instance. Fields, constructors, "this" keyword. Create your first class: Car with make, model, year, speed.',['class keyword','new keyword','Fields & constructors','this keyword','Multiple objects']),
+  P('11:30–13:30','Encapsulation','Make fields private. Add public getters & setters. Write 3 classes: Person, Product, Rectangle. Understand why we protect data.',['private access modifier','Public getters/setters','Encapsulation benefits','Validation in setters','Testing objects']),
+  B('14:30–17:30','BankAccount Class','Fields: accountNumber, ownerName, balance. Methods: deposit() with validation, withdraw() with overdraft protection, getBalance(), printStatement(), toString().',['Business logic in class','Input validation','toString() override','Multiple constructors','Object instantiation']),
+  R('17:30–18:00','Claude Code Review','Paste BankAccount to Claude. Ask: "Review this OOP design. What can be improved?" Apply suggestions you understand.',['Claude architecture review','OOP design feedback','Apply improvements','git push']),
+]},
+{day:7,week:2,phase:1,topic:'Inheritance & Polymorphism',blocks:[
+  L('9:00–11:30','Inheritance','extends keyword, parent/child classes, super() constructor, method overriding with @Override. IS-A relationship test.',['extends keyword','super() constructor','@Override annotation','IS-A test','Method overriding']),
+  P('11:30–13:30','Polymorphism','Animal(speak()) → Dog("Woof!"), Cat("Meow!"), Bird("Tweet!"). Animal array containing all. Loop and call speak() — each behaves differently.',['Method overriding','Upcasting','Dynamic dispatch','instanceof operator','Polymorphic array']),
+  B('14:30–17:30','Employee Hierarchy','Employee → Manager, Developer, Designer. Each overrides calculateTotalSalary() with unique logic. Print full payroll report.',['3-level hierarchy','Salary logic','Polymorphic calc','Formatted payroll','Clean OOP structure']),
+  R('17:30–18:00','Draw the Hierarchy','Draw employee hierarchy on paper. Label: extends, overrides, IS-A. Explain it to yourself. Push code.',['Visual OOP diagram','Self-explanation','git push','Ready for interfaces']),
+]},
+{day:8,week:2,phase:1,topic:'Interfaces & Abstract Classes',blocks:[
+  L('9:00–11:30','Interfaces','interface keyword, implements, multiple interfaces per class, default methods (Java 8+). When to use interface vs abstract class.',['interface keyword','implements (multiple ok)','Default methods','Functional interfaces','interface vs abstract decision']),
+  P('11:30–13:30','Abstract Classes','abstract class has abstract + concrete methods. Cannot instantiate. abstract Animal with abstract sound() + concrete eat(). Dog, Cat, Bird extend it.',['abstract class syntax','abstract methods','Concrete methods','Cannot new Abstract()','When abstract > interface']),
+  B('14:30–17:30','Payment Processing System','Payable interface: pay(amount), getPaymentInfo(). Implement: CreditCardPayment, PayPalPayment, BankTransferPayment. Process List<Payable> polymorphically.',['Interface-first design','Multiple implementations','Polymorphic processing','Strategy pattern intro','Professional structure']),
+  R('17:30–18:00','Design Decision Study','Ask Claude: "Give 3 scenarios where I choose interface over abstract, and 3 where abstract is better." Study and remember.',['Real-world OOP decisions','Professional design thinking','git push']),
+]},
+{day:9,week:2,phase:1,topic:'Exceptions & Collections',blocks:[
+  L('9:00–11:00','Exception Handling','try/catch/finally execution. Checked vs unchecked. throws declaration. throw keyword. Custom exception classes extending RuntimeException.',['try/catch/finally','Checked vs unchecked','throw keyword','throws declaration','Custom exceptions']),
+  P('11:00–13:30','Java Collections','ArrayList, LinkedList, HashSet, TreeSet, HashMap, LinkedHashMap, TreeMap. When to use each. Practice common methods on all.',['List vs Set vs Map','HashSet uniqueness','HashMap put/get/remove','forEach iteration','Collections.sort()']),
+  B('14:30–17:30','Contact Book with Exceptions','HashMap<String,Contact> storage. Custom: ContactNotFoundException, DuplicateContactException. Full CRUD: add, delete, find, update, listAll, search by phone.',['HashMap storage','Custom exception hierarchy','Validation per method','Search functionality','Formatted display']),
+  R('17:30–18:00','HackerRank + Push','Solve 3 HackerRank using collections (at least 1 HashMap). Push. Ask Copilot for a performance improvement idea.',['Collections practice','HashMap problems','Performance thinking','git push']),
+]},
+{day:10,week:2,phase:1,topic:'Week 2 Project — Library System',blocks:[
+  R('9:00–10:30','OOP Review','Ask Claude for a 15-question OOP quiz. For wrong answers — re-study that concept now.',['OOP mastery quiz','Gap identification','Re-study weak areas','Confidence building']),
+  B('10:30–15:00','Library Management System','Book (title, author, ISBN, available), Member (name, id, List<borrowedBooks>), Library (HashMaps for books+members). Methods: addBook, borrowBook (with exception if unavailable), returnBook, searchByTitle, memberReport.',['Full OOP architecture','Two HashMaps','Business rules in exceptions','Cross-class method calls','Comprehensive search']),
+  P('15:00–17:30','Java Streams Preview','Filter List<Student> for grade > 70, map to names, sort by grade, count per subject. First taste of Streams before full study next week.',['stream()','filter() predicate','map() transformer','collect(toList())','sorted() with Comparator']),
+  R('17:30–18:00','Week 2 Retrospective','OOP is the hardest shift for beginners. If it is clicking — great. If not — pick ONE confusing concept and ask Claude to explain it 3 different ways tonight.',['OOP mastery check','Reflection','Fill remaining gaps','Plan Week 3']),
+]},
+// WEEK 3
+{day:11,week:3,phase:1,topic:'Java Streams & Lambdas',blocks:[
+  L('9:00–12:00','Streams Pipeline','stream() vs parallelStream(). Intermediate (lazy): filter, map, sorted, distinct, limit, flatMap. Terminal (eager): collect, count, forEach, findFirst, anyMatch. Stream cannot be reused.',['Stream pipeline concept','Lazy vs eager ops','filter() Predicate','map() Function','collect() Collectors']),
+  P('12:00–14:00','Stream Exercises','Given 20 employees (name, dept, salary): filter Engineering dept, map to names sorted, avg salary, highest earner, group by department. 8 exercises total.',['Collectors.groupingBy()','averagingDouble()','Optional handling','Method references ::','Stream chaining']),
+  B('15:00–17:30','Refactor Library with Streams','Replace ALL for/while loops in Library System with Streams. Compare before/after. Add findTopBorrowers() using stream().sorted().limit(3).',['Refactoring practice','Code quality improvement','Readability gain','Streams for search','stream().sorted().limit()']),
+  R('17:30–18:00','Lambda & Functional Interfaces','Ask Claude: "Explain Predicate, Function, Consumer, Supplier with one practical example each." These appear constantly in Spring Boot.',['Predicate<T>','Function<T,R>','Consumer<T>','Supplier<T>','git push']),
+]},
+{day:12,week:3,phase:1,topic:'File I/O & Modern Java',blocks:[
+  L('9:00–11:00','File Operations','Files.writeString() and Files.readString() (Java 11+). Files.readAllLines(). Write line-by-line with Files.write(). IOException handling. Paths.get().',['Files.writeString()','Files.readAllLines()','Path Paths.get()','IOException handling','try-with-resources']),
+  P('11:00–13:00','Java Records & Enums','record Student(String name, int grade) auto-generates constructor, getters, equals, hashCode, toString. Enums with fields and methods. Sealed classes (Java 17).',['record keyword','Compact constructors','Enum with fields','Enum methods','sealed interface permits']),
+  B('14:00–17:00','CSV Student Report','Read students.csv → parse to List<Student> (records) → process with Streams (top 5, per-subject averages, failures) → write report.txt. Full data pipeline.',['CSV parsing','Records for data','Stream pipeline','File output','Comprehensive report']),
+  R('17:00–18:00','var & Text Blocks','Practice var keyword and text blocks ("""). Refactor one class to use both where appropriate. Ask Claude: "When should I NOT use var?"',['var type inference','Text blocks','When to use var','Code clarity','git push']),
+]},
+{day:13,week:3,phase:1,topic:'Design Patterns',blocks:[
+  L('9:00–11:30','Creational Patterns','Singleton (one instance — database connection). Factory Method (create objects without specifying exact class). Builder (step-by-step complex object). These appear in Spring Boot internally.',['Singleton pattern','Private constructor','Factory method','Builder pattern','When to use each']),
+  P('11:30–13:30','Behavioral Patterns','Observer (EventEmitter/Listener): subject notifies observers. Strategy: swap algorithm at runtime. Template Method: skeleton + subclass fills steps. Draw UML for each.',['Observer pattern','Strategy with interface','Template method','Real Spring: ApplicationEvent','UML diagrams']),
+  B('14:30–17:30','Notification System','NotificationService manages List<Listener>. EmailNotifier, SMSNotifier, PushNotifier implement interface. Events: USER_REGISTERED, ORDER_PLACED, PAYMENT_FAILED.',['Observer implementation','Interface listener','Dynamic registration','Event dispatch','Decoupled design']),
+  R('17:30–18:00','Patterns in Spring','Ask Claude: "Which design patterns does Spring Boot use internally? List 6+ with examples." This makes Spring Boot feel logical, not magical.',['Spring Boot patterns','DI as Factory','AOP as Decorator','git push']),
+]},
+{day:14,week:3,phase:1,topic:'Maven & Project Structure',blocks:[
+  L('9:00–11:00','Maven Deep Dive','pom.xml anatomy: groupId, artifactId, version, dependencies, properties. Maven lifecycle: clean→compile→test→package→install. Dependency scopes. Maven Central.',['pom.xml structure','Maven lifecycle phases','Dependency scopes','Maven Central','mvn clean install']),
+  P('11:00–13:00','Professional Package Structure','Standard: com.company.project → .model, .service, .repository, .controller, .exception, .util, .config. Refactor Contact Book to follow this.',['Package naming','Separation of concerns','Moving classes to packages','Import updates','Clean architecture']),
+  B('14:00–17:30','Add External Libraries','Add Gson (JSON), Apache Commons Lang (StringUtils), SLF4J + Logback (logging). Serialize Contact objects to/from JSON. Add proper logging to every method.',['Gson in pom.xml','toJson() / fromJson()','StringUtils.isBlank()','SLF4J LoggerFactory','log.info("Contact: {}", c)']),
+  R('17:30–18:00','Maven Best Practices','Ask Claude: "What are Maven dependency management best practices? What is a BOM (Bill of Materials)?"',['Maven BOM concept','Version management','Transitive deps','git push']),
+]},
+{day:15,week:3,phase:1,topic:'JUnit 5 Testing',blocks:[
+  L('9:00–11:30','JUnit 5 Complete','@Test, @BeforeEach, @AfterEach, @BeforeAll, @AfterAll. Assertions: assertEquals, assertNotNull, assertTrue, assertThrows, assertAll. @ParameterizedTest with @ValueSource, @CsvSource.',['JUnit 5 annotations','assertEquals family','assertThrows','@ParameterizedTest','@Nested test classes']),
+  P('11:30–13:30','Test BankAccount','Write: canDeposit_ValidAmount, cannotWithdraw_MoreThanBalance, cannotDeposit_NegativeAmount, getBalance_AfterMultipleOps. Aim for 90% coverage.',['Test naming: should_When_Given','Edge case testing','Exception testing','Coverage report in IntelliJ','80%+ target']),
+  B('14:30–17:30','TDD: Build a Stack','Red-Green-Refactor. Write test for push() first (fails). Implement minimum to pass. Write pop() test. Continue for peek(), isEmpty(), size(). Experience TDD firsthand.',['TDD methodology','Red-green-refactor','Tests as specification','Minimal implementation','Refactor to clean code']),
+  R('17:30–18:00','Week 3 Retrospective','Run coverage. Push. Plan Week 4. You now know 80% of modern Java — remaining week is polish before Spring Boot.',['Coverage target: 80%+','git push','Week 4 planning','Java confidence check']),
+]},
+// WEEK 4 
+{day:16,week:4,phase:1,topic:'Concurrency & ExecutorService',blocks:[
+  L('9:00–11:30','Threads & Concurrency','Thread class, Runnable interface, thread lifecycle, thread.start() vs run(), Thread.sleep(), Thread.join(). Race conditions. Why concurrency is hard.',['Thread vs Runnable','thread.start()','Thread.sleep(ms)','thread.join()','Race condition problem']),
+  P('11:30–13:30','Modern: ExecutorService','Executors.newFixedThreadPool(n), submit(Callable), Future<T>, future.get(). CompletableFuture.supplyAsync().thenApply(). Much better than raw threads.',['ExecutorService','Callable<T>','Future.get()','CompletableFuture','Avoid blocking main']),
+  B('14:30–17:30','Parallel Report Generator','Process 5 large text files in parallel. Count words, top words, sentence count. Do it sequentially — time it. Then parallel — compare performance.',['ExecutorService parallel','Callable returning result','Aggregating futures','System.currentTimeMillis()','Performance comparison']),
+  R('17:30–18:00','Concurrency in Spring','Ask Claude: "What does @Async do in Spring Boot? When do we use multithreading in Spring applications?" Connects Java to your next phase.',['Spring @Async preview','Thread safety','Concurrency pitfalls','git push']),
+]},
+{day:17,week:4,phase:1,topic:'Clean Code & Refactoring',blocks:[
+  L('9:00–11:30','Clean Code Principles','Meaningful names. Small methods (max 20 lines). Single Responsibility. DRY (Don\'t Repeat Yourself). Comments: explain WHY not WHAT. No magic numbers — use constants.',['Meaningful variable names','Small focused methods','SRP: one reason to change','DRY principle','Constants vs magic numbers']),
+  P('11:30–13:30','Code Smells','Long Method → extract methods. Duplicate Code → extract shared method. God Class → split. Feature Envy → move method. Identify these in your old code.',['Long method smell','Extract method','Duplicate code','God class problem','IntelliJ refactoring shortcuts']),
+  B('14:30–17:30','Refactor Your Worst Code','Pick your messiest class from Weeks 1–3. Apply all clean code principles. Before/after comparison. Every method should do ONE thing.',['Real refactoring','Naming improvement','Method extraction','Before/after comparison','Version control for refactoring']),
+  R('17:30–18:00','SOLID Overview','Ask Claude to explain SOLID with Java examples. You don\'t need to memorize yet — recognizing SOLID makes Spring Boot architecture clear. Interview gold.',['S: Single Responsibility','O: Open/Closed','L: Liskov Substitution','I: Interface Segregation','D: Dependency Inversion']),
+]},
+{day:18,week:4,phase:1,topic:'Optional & Date/Time API',blocks:[
+  L('9:00–11:30','Optional<T>','Optional.of(), Optional.ofNullable(), Optional.empty(). Methods: isPresent(), get(), orElse(), orElseGet(), orElseThrow(), map(), filter(). NEVER use Optional as method parameter.',['Optional.ofNullable()','orElse() vs orElseGet()','orElseThrow()','map() on Optional','Chain Optional ops']),
+  P('11:30–13:30','Java Date/Time API','LocalDate, LocalTime, LocalDateTime, ZonedDateTime, Instant. Duration vs Period. DateTimeFormatter. ChronoUnit for differences. Never use old Date/Calendar.',['LocalDateTime.now()','DateTimeFormatter.ofPattern()','ChronoUnit.DAYS.between()','ZoneId.of("Asia/Kolkata")','Instant for timestamps']),
+  B('14:30–17:30','Appointment Booking System','Appointment(patient, doctor, LocalDateTime, duration). Book appointment (check no clash), cancel, find by doctor/date/patient, waiting time. Uses Optional + LocalDateTime throughout.',['Conflict detection','Optional for finds','Duration calculations','LocalDateTime comparison','JUnit tests']),
+  R('17:30–18:00','JPA Date Preview','Ask Claude: "How are LocalDateTime and Optional used in Spring Boot + JPA? What @JsonFormat annotation does?" Essential for next phase.',['JPA + LocalDateTime','@JsonFormat preview','Spring date handling','git push']),
+]},
+{day:19,week:4,phase:1,topic:'Generics & Advanced Java',blocks:[
+  L('9:00–11:00','Generics Mastery','Generic classes <T>, generic methods, bounded <T extends Comparable<T>>, wildcards: ? (unknown), ? extends T (upper), ? super T (lower). PECS principle.',['Generic class <T>','Bounded type params','Upper bounded wildcard','Lower bounded wildcard','PECS: Producer Extends Consumer Super']),
+  P('11:00–13:30','Java Utility Classes','Math (abs, max, min, ceil, floor, random, pow, sqrt). String (format, valueOf, join). Integer (parseInt, toBinaryString). Collections (sort, reverse, shuffle, frequency).',['Math class methods','String.format() patterns','Integer parsing','Collections.sort()','Arrays.asList()']),
+  B('14:30–17:30','Generic Data Structures','GenericPair<A,B>, GenericStack<T> with all ops, GenericQueue<T>. Write JUnit tests. Use bounded wildcards in utility methods.',['Generic class design','Type-safe ops','Generic stack/queue','Comparable for ordering','Comprehensive tests']),
+  R('17:30–18:00','Review & Connect','Push all code. Ask Claude: "How are generics used in Spring Boot? What is Spring Boot\'s ResponseEntity<T>?"',['Spring Boot generics','ResponseEntity<T> preview','Code review','git push']),
+]},
+{day:20,week:4,phase:1,topic:'Phase 1 Capstone Project',blocks:[
+  R('9:00–10:00','Phase 1 Final Audit','Can you: write a class from memory? Create a Stream pipeline? Handle exceptions? Write a JUnit test? If yes — you are ready for Spring Boot.',['Complete Java audit','Confidence check','Spring Boot readiness','Final weak areas']),
+  B('10:00–16:30','E-Commerce Order System','Full project: Product (record), Category (enum), Order (sealed: Pending, Processed, Shipped, Cancelled), Customer, Inventory. Place order (stock check), process payment (Strategy pattern), ship order, generate invoice (File I/O), full Stream analytics, complete JUnit suite, SLF4J logging, Maven structure.',['Sealed order states','Strategy for payment','Stream analytics','File I/O invoices','Full JUnit coverage','SLF4J logging','Clean Maven structure']),
+  R('16:30–17:30','AI Final Review','Paste capstone to Claude: "Review for: (1) OOP quality (2) Clean code (3) Test quality (4) Performance (5) What Spring Boot patterns will this map to?" Implement top 5 suggestions.',['Professional code review','AI feedback','Apply improvements','Final polish']),
+  R('17:30–18:00','Phase 1 Complete!','Push everything. Tag: git tag v1.0-java-core. Rest tonight. You built Java from scratch. Spring Boot starts tomorrow!',['Phase 1 complete','git tag v1.0-java-core','README update','Ready for Phase 2!']),
+]},
+];
+
+// Generate days 21–150
+function genDay(n,week,phase,topic){
+  return {day:n,week,phase,topic,blocks:[
+    L('9:00–12:00',`Study: ${topic}`,`Deep dive into ${topic}. Read official documentation, watch a focused tutorial, take structured notes on key annotations, patterns, and real-world usage.`,[topic,'Official docs','Structured notes','Key patterns']),
+    P('12:00–14:00','Hands-On Exercises',`Write 3–5 exercises applying ${topic}. Test edge cases. Use GitHub Copilot for syntax hints — but read and understand every line before accepting.`,['Focused exercises','Edge case testing','Copilot hints','Understand each line']),
+    B('15:00–17:30','Apply to Main Project',`Integrate today's topic into your ongoing Phase ${phase} project. Every day's learning connects to a growing, real application.`,['Main project','Incremental building','Real code','Professional quality']),
+    R('17:30–18:00','Commit & Review','Write a descriptive commit message. Paste today\'s code to Claude for a quick review. Write one sentence about the most important thing you learned.',['git commit -m "meaningful"','Claude review','One-line note','Reflection habit']),
+  ]};
+}
+
+const sp = [
+  'PostgreSQL Setup + JPA Config','First JPA Entity + Repository','JPQL & Derived Queries','Service Layer + DTO Pattern','Week 6 Review: Product Catalog API',
+  'One-to-Many JPA Relationships','Many-to-Many + Join Tables','Lombok + MapStruct','Pagination & Sorting','Week 7 Project: Full Blog API Relationships',
+  'Spring Security Foundation','BCrypt Password Hashing','JWT Token Generation','JWT Filter + Security Config','Week 8: Fully Secured Blog API',
+  'Spring Caching (@Cacheable)','Async Methods (@Async)','Spring Application Events','Spring Boot Profiles (dev/prod)','Week 9: Performance & Configuration',
+  'JUnit 5 for Spring Boot','Mockito with Spring Services','MockMvc Integration Tests','TestContainers for Real DB Tests','Week 10: Full Test Suite',
+  'Spring Boot Actuator','Structured Logging with SLF4J','Custom Metrics & Health Checks','API Rate Limiting Strategies','Phase 2 Capstone: Complete Blog API',
+];
+const rp = [
+  'HTML5 Semantic Structure','CSS Flexbox Mastery','CSS Grid Layouts','Responsive Design Patterns','Week 12: Portfolio Page Complete',
+  'JS Functions, Closures & Scope','Arrays: map/filter/reduce','Async/Await & Fetch API','ES6+: Destructuring & Spread','Week 13: Weather Dashboard App',
+  'React with Vite Setup','Components, Props & JSX','useState Hook In Depth','useEffect & Side Effects','Week 14: Interactive Todo App',
+  'React Router v6','Axios Setup & API Calls','Connecting to Spring Boot API','Loading States & Error Boundaries','Week 15: Blog Reader App (Full-Stack)',
+  'Forms & Controlled Inputs','Form Validation (react-hook-form)','Login & Register Flow','JWT Storage & Axios Interceptors','Week 16: Full Authentication System',
+  'React Context API','TailwindCSS Deep Dive','shadcn/ui Component Library','Dark Mode & Theme Switching','Week 17: Production-Ready Full App',
+];
+const dp = [
+  'Git Branching & Pull Requests','Docker Introduction','Writing Spring Boot Dockerfiles','Docker Compose (Spring + PostgreSQL + React)','Week 18: Fully Dockerized App',
+  'Deploy Spring Boot to Railway','Deploy React to Vercel','GitHub Actions CI/CD Pipeline','Environment Variables & Secrets','Week 19: App is LIVE on Internet! 🎉',
+];
+const ap = [
+  'REST Calls to Claude API from Java','Parsing & Using AI Responses','Prompt Engineering Fundamentals','Streaming AI Responses (SSE)','Week 20: AI Chat Feature Built',
+  'LangChain4j Introduction','Spring AI Framework Setup','Product Ideation & User Stories','Database Schema for Your Product',
+  'Product Backend: Core Entities','Product Backend: Business Logic','Product Frontend: Landing Page','Product Frontend: Core Features','Product: AI Feature Integration',
+  'Product: Authentication System','Product: Dashboard & Analytics','Product: Testing & Bug Fixes','Product: Performance Optimization','Product: Deployment & Launch 🚀',
+  'User Feedback Round 1','UI/UX Improvements from Feedback','SEO & Performance Optimization','Monitoring & Error Tracking Setup','Course Complete — What\'s Next? 🎓',
+];
+
+let dc = 21;
+const addDays = (topics, wkStart, phase) => {
+  let wk = wkStart;
+  topics.forEach((t,i) => { detailedDays.push(genDay(dc++, wk, phase, t)); if((i+1)%5===0) wk++; });
+};
+addDays(sp, 6, 2);
+addDays(rp, 12, 3);
+addDays(dp, 18, 4);
+addDays(ap, 20, 5);
+while(detailedDays.length < 150) { detailedDays.push(genDay(dc++, 25+Math.floor((dc-106)/5), 5, `Product Sprint — Day ${dc-1}`)); }
+const allDays = detailedDays.slice(0,150);
+
+// ─────────────────────────────────────────────────
+// RENDER: STACK GRID
+// ─────────────────────────────────────────────────
+const stacks = [
+  {i:'☕',n:'Java 17',d:'Core language — OOP, Streams, Records, modern syntax'},
+  {i:'🔧',n:'Spring Boot 3',d:'Backend REST API framework'},
+  {i:'🗄️',n:'PostgreSQL',d:'Production relational database'},
+  {i:'⚛️',n:'React.js',d:'Frontend UI library'},
+  {i:'🎨',n:'TailwindCSS',d:'Utility-first CSS styling'},
+  {i:'🔐',n:'Spring Security + JWT',d:'Authentication & authorization'},
+  {i:'🐳',n:'Docker',d:'Containerization for deployment'},
+  {i:'☁️',n:'Railway + Vercel',d:'Cloud deployment (free tier)'},
+  {i:'🤖',n:'Claude / OpenAI API',d:'AI features for your product'},
+  {i:'📦',n:'Maven',d:'Java build & dependency management'},
+];
+const sg = document.getElementById('sgrid');
+stacks.forEach(s => {
+  const c = document.createElement('div'); c.className='stack-card';
+  c.innerHTML = `<div class="stack-ic">${s.i}</div><div class="stack-name">${s.n}</div><div class="stack-desc">${s.d}</div>`;
+  sg.appendChild(c);
+});
+
+// ─────────────────────────────────────────────────
+// RENDER: PHASE NAV + PHASE CARDS
+// ─────────────────────────────────────────────────
+const phNav = document.getElementById('phase-nav');
+const phContainer = document.getElementById('phases-container');
+
+phases.forEach(p => {
+  // sidebar
+  const b = document.createElement('button'); b.className = 'ph-btn';
+  b.innerHTML = `<span class="sb-dot" style="background:${PC[p.n]}"></span>${p.e} Phase ${p.n}`;
+  b.onclick = () => { show('roadmap'); setTimeout(()=>{ const el=document.getElementById('ph-'+p.n); if(el){el.classList.add('op');el.scrollIntoView({behavior:'smooth',block:'start'});} },120); };
+  phNav.appendChild(b);
+
+  // card
+  const card = document.createElement('div'); card.className='phase-card'; card.id='ph-'+p.n;
+  card.innerHTML = `
+    <div class="phase-head" onclick="this.parentElement.classList.toggle('op')">
+      <div class="ph-badge" style="background:${PB[p.n]};color:${PC[p.n]}">${p.e}</div>
+      <div class="ph-info">
+        <div class="ph-title">Phase ${p.n}: ${p.t}</div>
+        <div class="ph-meta"><span>📅 ${p.d}</span><span>⏱ ${p.w}</span><span style="color:${PC[p.n]}">● ${p.skills.length} skills</span></div>
+      </div>
+      <div class="ph-arrow">▼</div>
+    </div>
+    <div class="phase-body">
+      <div class="phase-inner">
+        <div class="skill-tags">${p.skills.map(s=>`<span class="skill-tag">${s}</span>`).join('')}</div>
+        <table class="week-table">
+          <thead><tr><th>Week</th><th>Topics</th><th>Project</th><th>AI Tool</th></tr></thead>
+          <tbody>${p.wd.map(w=>`<tr><td class="wk-num">${w.w}</td><td>${w.tp}</td><td class="wk-proj">${w.pr}</td><td><span class="ai-chip">${w.ai}</span></td></tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </div>`;
+  phContainer.appendChild(card);
+});
+
+// ─────────────────────────────────────────────────
+// RENDER: DAILY PLAN
+// ─────────────────────────────────────────────────
+const monthTabsEl = document.getElementById('month-tabs');
+for(let m=1;m<=5;m++){
+  const t=document.createElement('button'); t.className='m-tab'+(m===1?' act':'');
+  t.textContent=`Month ${m}`; t.onclick=()=>switchMonth(m); monthTabsEl.appendChild(t);
+}
+
+function switchMonth(m){
+  document.querySelectorAll('.m-tab').forEach((t,i)=>t.classList.toggle('act',i+1===m));
+  const days = allDays.filter(d=>Math.ceil(d.day/30)===m);
+  const byWeek={};
+  days.forEach(d=>{ if(!byWeek[d.week]) byWeek[d.week]=[]; byWeek[d.week].push(d); });
+  let html='';
+  Object.keys(byWeek).sort((a,b)=>+a-+b).forEach(wk=>{
+    const wd=byWeek[wk]; const ph=wd[0].phase;
+    const title=wd.slice(0,2).map(d=>d.topic).join(' · ')+(wd.length>2?` +${wd.length-2} more`:'');
+    html+=`<div class="week-sec" id="ws-${wk}">
+      <div class="week-bar" onclick="toggleWS(${wk})">
+        <span class="wb-wk">Week ${wk}</span>
+        <span class="wb-title">${title}</span>
+        <span class="wb-phase" style="background:${PB[ph]};color:${PC[ph]}">${PE[ph]} ${PN[ph]}</span>
+        <span class="wb-arr">▼</span>
+      </div>
+      <div class="days-list">${wd.map(d=>`
+        <div class="day-row" id="dr-${d.day}">
+          <div class="day-head" onclick="toggleDay(${d.day})">
+            <span class="day-num">Day ${d.day}</span>
+            <span class="day-topic">${d.topic}</span>
+            <span class="day-chip" style="background:${PB[d.phase]};color:${PC[d.phase]}">${PE[d.phase]} ${PN[d.phase]}</span>
+            <span class="day-arr">▼</span>
+          </div>
+          <div class="day-detail">
+            <div class="blocks">${d.blocks.map(b=>`
+              <div class="block">
+                <span class="block-time">${b.time}</span>
+                <span class="block-badge" style="background:${b.tb};color:${b.tc}">${b.tag}</span>
+                <div class="block-content">
+                  <div class="block-title">${b.title}</div>
+                  <div class="block-desc">${b.d}</div>
+                  <div class="chips">${b.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+                </div>
+              </div>`).join('')}
+            </div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  });
+  document.getElementById('daily-content').innerHTML=html;
+}
+switchMonth(1);
+function toggleWS(wk){const s=document.getElementById('ws-'+wk);if(s)s.classList.toggle('op');}
+function toggleDay(n){const r=document.getElementById('dr-'+n);if(r)r.classList.toggle('op');}
+
+// ─────────────────────────────────────────────────
+// RENDER: TOOLS
+// ─────────────────────────────────────────────────
+const tools=[
+  {ico:'🤖',name:'GitHub Copilot',phase:'All Phases',desc:'AI code autocomplete in IntelliJ or VS Code. Suggests full lines and functions as you type. Use every day from Day 1. Great for boilerplate and standard patterns.',tags:['Code completion','IntelliJ plugin','Daily use','Boilerplate'],link:'https://github.com/features/copilot'},
+  {ico:'💬',name:'Claude',phase:'All Phases',desc:'Your AI tutor and architecture advisor. Explain concepts, debug errors, review your code, answer "why" questions. Better than Copilot for deep understanding.',tags:['Concepts','Code review','Architecture','Debugging'],link:'https://claude.ai'},
+  {ico:'✏️',name:'Cursor IDE',phase:'Phases 2–5',desc:'AI-native code editor. Chat with your entire codebase, ask it to refactor files, explain Spring Boot code, or generate new features. Game-changer for complex projects.',tags:['Codebase chat','AI refactor','Context-aware','VS Code based'],link:'https://cursor.sh'},
+  {ico:'🎨',name:'v0.dev',phase:'Phase 3',desc:'Describe your UI in plain English → get production-ready React + TailwindCSS code instantly. Eliminates blank-page syndrome for frontend development.',tags:['React generation','TailwindCSS','UI components','Prototyping'],link:'https://v0.dev'},
+  {ico:'⚡',name:'Bolt.new',phase:'Phases 3–4',desc:'Generate a complete full-stack app scaffold in seconds. Great for bootstrapping and seeing how a well-organized project should look.',tags:['Full-stack scaffold','Quick start','Project structure','Export code'],link:'https://bolt.new'},
+  {ico:'🌱',name:'Spring AI',phase:'Phase 5',desc:'Official Spring framework for integrating AI models (Claude, OpenAI, Gemini) into Spring Boot. Idiomatic Java API for chat, embeddings, and vector stores.',tags:['Spring Boot native','Multiple models','Chat API','Vector stores'],link:'https://spring.io/projects/spring-ai'},
+];
+const tg=document.getElementById('tools-grid');
+tools.forEach(t=>{
+  const c=document.createElement('div');c.className='tool-card';
+  c.innerHTML=`<div class="tool-top"><span class="tool-ico">${t.ico}</span><div><div class="tool-name">${t.name}</div><div class="tool-phase">${t.phase}</div></div></div><div class="tool-desc">${t.desc}</div><div class="tool-tags">${t.tags.map(tg=>`<span class="tool-tag">${tg}</span>`).join('')}</div><a href="${t.link}" target="_blank" class="tool-link">Visit site ↗</a>`;
+  tg.appendChild(c);
+});
+
+// ─────────────────────────────────────────────────
+// RENDER: TRACKER
+// ─────────────────────────────────────────────────
+const trackerData=[
+  {ph:1,lbl:'Phase 1: Java Core',col:'var(--p1)',items:['Install Java 17, IntelliJ IDEA, Maven, Git','Understand variables, data types, operators','Master if/else, for/while loops','Write and call methods with return types','Work with arrays confidently','Implement OOP: classes, encapsulation','Apply inheritance with extends and super','Use interfaces and abstract classes','Handle exceptions with custom classes','Use ArrayList, HashMap, HashSet fluently','Write Java Streams and Lambdas','Apply design patterns (Singleton, Factory, Observer)','Write Maven project with proper package structure','Write JUnit 5 tests achieving 80%+ coverage','Apply clean code and SOLID principles','Complete: Calculator App','Complete: Bank Account System','Complete: Library Management System','Complete: E-Commerce Capstone (Phase 1)']},
+  {ph:2,lbl:'Phase 2: Spring Boot',col:'var(--p2)',items:['Create first Spring Boot project','Build and test Hello World REST API','Implement full CRUD REST API','Connect to PostgreSQL with JPA','Write JPA Entity and Repository classes','Implement JPA relationships (OneToMany, ManyToMany)','Apply DTO pattern with service layer','Set up Spring Security','Implement JWT authentication','Add @Valid bean validation','Write JUnit 5 unit tests for services','Write MockMvc integration tests','Add Swagger/OpenAPI documentation','Complete: Todo List API','Complete: Full Blog API (all features + tests)']},
+  {ph:3,lbl:'Phase 3: React',col:'var(--p3)',items:['Build responsive HTML5/CSS3 layouts','Master Flexbox and CSS Grid','Write modern JavaScript (ES6+)','Use async/await and Fetch API','Set up React with Vite','Build functional components with hooks','Implement React Router v6','Make API calls with Axios','Connect to Spring Boot backend','Build forms with validation','Implement login/register auth','Set up protected routes','Style with TailwindCSS','Use shadcn/ui components','Complete: Portfolio Page','Complete: Weather App','Complete: Todo App (React)','Complete: Full Blog App (Frontend + Backend)']},
+  {ph:4,lbl:'Phase 4: DevOps',col:'var(--p4)',items:['Use Git branching workflow','Write a working Dockerfile','Set up docker-compose','Deploy Spring Boot to Railway','Deploy React to Vercel','Set up GitHub Actions CI/CD','Configure environment variables','App is LIVE on internet! 🎉']},
+  {ph:5,lbl:'Phase 5: AI & Product',col:'var(--p5)',items:['Call Claude/OpenAI API from Spring Boot','Handle and parse AI responses','Implement streaming responses (SSE)','Apply prompt engineering basics','Define your product idea','Write user stories','Design database schema','Build product backend','Build product frontend','Integrate AI feature','Deploy product to production','Share with 5+ real users','Gather and act on feedback','Add to GitHub portfolio','Add to LinkedIn','LAUNCHED! 🚀']},
+];
+
+const saved = JSON.parse(localStorage.getItem('javaAIv3') || '{}');
+const ovGrid = document.getElementById('overview-grid');
+const tContent = document.getElementById('tracker-content');
+
+trackerData.forEach((tp, pi) => {
+  const done = tp.items.filter((_,ii)=>saved[`${pi}-${ii}`]).length;
+  const pct = Math.round(done/tp.items.length*100);
+  // overview card
+  const oc = document.createElement('div'); oc.className='ov-card'; oc.id=`ovc-${pi}`;
+  oc.innerHTML=`<div class="ov-top"><span class="ov-label">Phase ${pi+1}</span><span class="ov-pct" style="color:${tp.col}" id="opct-${pi}">${pct}%</span></div><div class="ov-bar"><div class="ov-fill" style="background:${tp.col};width:${pct}%" id="ofill-${pi}"></div></div>`;
+  ovGrid.appendChild(oc);
+  // phase tracker
+  const tc = document.createElement('div'); tc.className='tracker-phase'; tc.id=`trph-${pi}`;
+  tc.innerHTML=`<div class="tp-head" onclick="this.parentElement.classList.toggle('op')"><span class="tp-dot" style="background:${tp.col}"></span><span class="tp-title">${tp.lbl}</span><span class="tp-stat" id="tstat-${pi}">${done}/${tp.items.length}</span><span class="tp-arr">▼</span></div>
+  <div class="tp-body"><div class="tp-progress-bar"><div class="tp-fill" style="background:${tp.col};width:${pct}%" id="tfill-${pi}"></div></div>
+  ${tp.items.map((item,ii)=>`<div class="check-row ${saved[`${pi}-${ii}`]?'done':''}" onclick="ck(${pi},${ii},this)"><div class="cb"></div><div class="check-lbl">${item}</div></div>`).join('')}
+  </div>`;
+  tContent.appendChild(tc);
+});
+
+function ck(pi,ii,el){
+  el.classList.toggle('done');
+  const s=JSON.parse(localStorage.getItem('javaAIv3')||'{}');
+  s[`${pi}-${ii}`]=el.classList.contains('done');
+  localStorage.setItem('javaAIv3',JSON.stringify(s));
+  const tp=trackerData[pi];
+  const rows=document.querySelectorAll(`#trph-${pi} .check-row`);
+  const d=Array.from(rows).filter(r=>r.classList.contains('done')).length;
+  const pct=Math.round(d/tp.items.length*100);
+  document.getElementById(`tstat-${pi}`).textContent=`${d}/${tp.items.length}`;
+  document.getElementById(`tfill-${pi}`).style.width=pct+'%';
+  document.getElementById(`opct-${pi}`).textContent=pct+'%';
+  document.getElementById(`ofill-${pi}`).style.width=pct+'%';
+}
+
+// ─────────────────────────────────────────────────
+// NAVIGATION
+// ─────────────────────────────────────────────────
+function show(name){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act'));
+  document.querySelectorAll('.tn-tab').forEach(t=>t.classList.remove('act'));
+  document.querySelectorAll('.sb-item').forEach(t=>t.classList.remove('act'));
+  document.getElementById('pg-'+name).classList.add('act');
+  // highlight tab
+  const tabs=['home','roadmap','daily','tools','tracker'];
+  const idx=tabs.indexOf(name);
+  document.querySelectorAll('.tn-tab')[idx]?.classList.add('act');
+  document.querySelectorAll('.sb-item')[idx]?.classList.add('act');
+  document.getElementById('mainArea').scrollTop=0;
+}
+</script>
+</body>
+</html>
